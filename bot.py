@@ -46,8 +46,13 @@ with sync_playwright() as p:
     else: raise RuntimeError('Nachladegrenze erreicht')
     rows=events()
     counts=re.search(r'(\d+)\s+Events gefunden',page.locator('body').inner_text())
-    if not rows or (counts and len(rows)<int(counts.group(1))):
-        raise RuntimeError(f'Unvollständige Liste: {len(rows)} erkannt; HTML prüfen')
+    if not rows:
+        raise RuntimeError('Keine Treffen gefunden')
+
+    if counts and len(rows) < int(counts.group(1)):
+        print(f'WARNUNG: {len(rows)} von {counts.group(1)} Treffen erkannt')
+        if not preview:
+            raise RuntimeError('Unvollständige Liste')
     print(f'{len(rows)} Treffen erkannt, {len(set(rows)-seen)} neu')
     for url,r in rows.items():
         if url in seen: continue
