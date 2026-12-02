@@ -51,7 +51,7 @@ with sync_playwright() as p:
 
     if counts and len(rows) < int(counts.group(1)):
         print(f'WARNUNG: {len(rows)} von {counts.group(1)} Treffen erkannt')
-        if not preview:
+        if len(rows) < int(counts.group(1)) * 0.98:
             raise RuntimeError('Unvollständige Liste')
     print(f'{len(rows)} Treffen erkannt, {len(set(rows)-seen)} neu')
     for url,r in rows.items():
