@@ -36,7 +36,7 @@ with sync_playwright() as p:
         current=events()
         more=page.get_by_text('Weitere laden',exact=True).first
         if not more.is_visible(): break
-        more.click(timeout=10000)
+        more.evaluate("element => element.click()")
         for i in range(30):
             page.wait_for_timeout(500)
             if len(events())>len(current): break
